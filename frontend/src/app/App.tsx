@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { WorkspaceLayout } from '../components/WorkspaceLayout';
 import { useConnectivityStore } from '../stores/connectivity';
-import { OverviewPage, DiagnosticPage } from '../features/system/SystemPages';
+import { OverviewPage } from '../features/system/SystemPages';
 import { LoginPage, ProfilePage } from '../features/authentication/AuthPages';
 import { useAuthStore } from '../stores/auth';
 import { restoreSession } from '../services/api';
@@ -17,9 +17,6 @@ const NotificationsPage = lazy(() =>
   import('../features/notifications/NotificationsPage').then((m) => ({
     default: m.NotificationsPage,
   })),
-);
-const AuditPage = lazy(() =>
-  import('../features/audit/AuditPage').then((m) => ({ default: m.AuditPage })),
 );
 const DepartmentsPage = lazy(() =>
   import('../features/departments/DepartmentsPage').then((m) => ({ default: m.DepartmentsPage })),
@@ -42,13 +39,13 @@ const DashboardPage = lazy(() =>
 
 function Protected({ children, admin = false }: { children: ReactNode; admin?: boolean }) {
   const { user, ready } = useAuthStore();
-  if (!ready) return <p role="status">Vérification de la session…</p>;
+  if (!ready) return <p role="status">VÃ©rification de la sessionâ€¦</p>;
   if (!user) return <Navigate to="/connexion" replace />;
   if (user.mustChangePassword) return <Navigate to="/profil" replace />;
   if (admin && user.role !== 'SUPER_ADMIN')
     return (
       <p role="alert" className="error-box">
-        Cette page est réservée au Super Administrateur.
+        Cette page est rÃ©servÃ©e au Super Administrateur.
       </p>
     );
   return children;
@@ -59,7 +56,7 @@ function NotFoundPage() {
     <div className="rounded-2xl border border-stone-200 bg-white p-8">
       <h1 className="page-title">Page introuvable</h1>
       <Link to="/" className="primary-button mt-6">
-        Revenir à l’accueil
+        Revenir Ã  lâ€™accueil
       </Link>
     </div>
   );
@@ -93,7 +90,7 @@ export function App() {
           <PwaUpdateNotice />
         </Suspense>
       )}
-      <Suspense fallback={<p role="status">Chargement de la page…</p>}>
+      <Suspense fallback={<p role="status">Chargement de la pageâ€¦</p>}>
         <Routes>
           <Route
             path="/"
@@ -106,7 +103,6 @@ export function App() {
             }
           />
           <Route path="/presentation" element={<OverviewPage />} />
-          <Route path="/diagnostic" element={<DiagnosticPage />} />
           <Route path="/installation" element={<InstallationPage />} />
           <Route path="/connexion" element={<LoginPage />} />
           <Route path="/profil" element={<ProfilePage />} />
@@ -115,14 +111,6 @@ export function App() {
             element={
               <Protected>
                 <NotificationsPage />
-              </Protected>
-            }
-          />
-          <Route
-            path="/audit"
-            element={
-              <Protected admin>
-                <AuditPage />
               </Protected>
             }
           />
@@ -180,3 +168,4 @@ export function App() {
     </WorkspaceLayout>
   );
 }
+
