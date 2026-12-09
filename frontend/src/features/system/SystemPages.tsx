@@ -29,7 +29,7 @@ function StatusCard({
   state: 'checking' | 'available' | 'unavailable';
   icon: 'pulse' | 'database' | 'network';
 }) {
-  const label = { checking: 'Vérification…', available: 'Disponible', unavailable: 'Indisponible' }[
+  const label = { checking: 'VÃ©rificationâ€¦', available: 'Disponible', unavailable: 'Indisponible' }[
     state
   ];
   return (
@@ -65,11 +65,11 @@ export function OverviewPage() {
           <p className="eyebrow">ESPACE DE TRAVAIL</p>
           <h1 className="page-title">Bienvenue dans SUIVI</h1>
           <p className="mt-2 text-sm leading-6 text-stone-500">
-            Le point de départ d’un suivi clair et fiable de vos encaissements.
+            Le point de dÃ©part dâ€™un suivi clair et fiable de vos encaissements.
           </p>
         </div>
         <span className="rounded-full border border-stone-200 bg-white px-4 py-2 text-xs font-medium text-stone-600">
-          Environnement de développement
+          Environnement de dÃ©veloppement
         </span>
       </div>
       <section className="relative mb-7 overflow-hidden rounded-[1.4rem] bg-[#073673] px-7 py-9 text-white sm:px-10 sm:py-11">
@@ -82,23 +82,17 @@ export function OverviewPage() {
           <h2 className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
             Chaque contribution compte.
             <br />
-            Chaque étape aussi.
+            Chaque Ã©tape aussi.
           </h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-emerald-50/75">
             Retrouvez vos membres, vos encaissements et la progression de votre campagne. Chaque
-            responsable dispose d’un espace limité à son département.
+            responsable dispose dâ€™un espace limitÃ© Ã  son dÃ©partement.
           </p>
           <Link
             to="/connexion"
             className="mt-7 mr-3 inline-flex items-center gap-3 rounded-lg bg-[#e1eeff] px-5 py-3 text-sm font-semibold text-[#073674] transition hover:bg-white"
           >
-            Accéder à mon espace <Icon name="arrow" />
-          </Link>
-          <Link
-            to="/diagnostic"
-            className="mt-7 inline-flex items-center gap-3 rounded-lg bg-[#e1eeff] px-5 py-3 text-sm font-semibold text-[#073674] transition hover:bg-white"
-          >
-            Consulter le diagnostic <Icon name="arrow" />
+            AccÃ©der Ã  mon espace <Icon name="arrow" />
           </Link>
         </div>
       </section>
@@ -106,21 +100,21 @@ export function OverviewPage() {
         <StatusCard
           title="API SUIVI"
           state={state(api)}
-          description="Disponibilité du serveur NestJS."
+          description="DisponibilitÃ© du serveur NestJS."
           icon="pulse"
         />
         <StatusCard
-          title="Base de données"
+          title="Base de donnÃ©es"
           state={state(database)}
           description="Connexion au serveur PostgreSQL."
           icon="database"
         />
         <StatusCard
-          title="Connexion réseau"
+          title="Connexion rÃ©seau"
           state={online ? 'available' : 'unavailable'}
           description={
             online
-              ? 'Le navigateur signale une connexion réseau.'
+              ? 'Le navigateur signale une connexion rÃ©seau.'
               : 'Le navigateur signale une perte de connexion.'
           }
           icon="network"
@@ -136,15 +130,15 @@ export function OverviewPage() {
       )}
       <section className="mt-8 rounded-2xl border border-stone-200/80 bg-white p-6 sm:p-7">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-semibold text-stone-900">Un suivi organisé</h2>
-          <span className="text-xs text-stone-500">Développement progressif</span>
+          <h2 className="font-semibold text-stone-900">Un suivi organisÃ©</h2>
+          <span className="text-xs text-stone-500">DÃ©veloppement progressif</span>
         </div>
         <div className="grid gap-5 sm:grid-cols-3">
           {[
             [
               '01',
-              'Données et sécurité',
-              'Comptes, membres et accès contrôlés par département.',
+              'DonnÃ©es et sÃ©curitÃ©',
+              'Comptes, membres et accÃ¨s contrÃ´lÃ©s par dÃ©partement.',
               'Disponible en ligne',
             ],
             [
@@ -156,13 +150,13 @@ export function OverviewPage() {
             [
               '03',
               'Travail hors connexion',
-              'Installation et préparation locale ; accès métier hors connexion en cours de développement.',
+              'Installation et prÃ©paration locale ; accÃ¨s mÃ©tier hors connexion en cours de dÃ©veloppement.',
               'Installation disponible',
             ],
           ].map(([number, title, description, status]) => (
             <div key={number} className="border-l-2 border-[#dce5d3] pl-4">
               <span className="text-xs font-semibold text-[#4883c7]">
-                {number} · {status}
+                {number} Â· {status}
               </span>
               <h3 className="mt-2 text-sm font-semibold text-stone-800">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-stone-500">{description}</p>
@@ -180,10 +174,10 @@ export function DiagnosticPage() {
   return (
     <>
       <p className="eyebrow">SERVICES TECHNIQUES</p>
-      <h1 className="page-title">Diagnostic de l’installation</h1>
+      <h1 className="page-title">Diagnostic de lâ€™installation</h1>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-stone-500">
-        Ces contrôles interrogent les services réels. La disponibilité de l’API et celle de
-        PostgreSQL sont vérifiées séparément.
+        Ces contrÃ´les interrogent les services rÃ©els. La disponibilitÃ© de lâ€™API et celle de
+        PostgreSQL sont vÃ©rifiÃ©es sÃ©parÃ©ment.
       </p>
       <button
         onClick={() => {
@@ -193,7 +187,7 @@ export function DiagnosticPage() {
         className="primary-button my-7"
       >
         <Icon name="refresh" className={checking ? 'animate-spin' : ''} />
-        {checking ? 'Vérification en cours…' : 'Vérifier les services'}
+        {checking ? 'VÃ©rification en coursâ€¦' : 'VÃ©rifier les services'}
       </button>
       <div
         className="overflow-hidden rounded-2xl border border-stone-200 bg-white"
@@ -212,14 +206,14 @@ export function DiagnosticPage() {
                 {query.isError
                   ? 'Indisponible'
                   : query.isPending
-                    ? 'Vérification…'
-                    : 'Opérationnel'}
+                    ? 'VÃ©rificationâ€¦'
+                    : 'OpÃ©rationnel'}
               </span>
             </div>
             <p className="mt-3 font-mono text-xs text-stone-500">GET {path}</p>
             {query.data && (
               <p className="mt-3 text-sm text-stone-500">
-                Dernière réponse :{' '}
+                DerniÃ¨re rÃ©ponse :{' '}
                 {new Intl.DateTimeFormat('fr-FR', {
                   dateStyle: 'short',
                   timeStyle: 'medium',
@@ -243,9 +237,10 @@ export function DiagnosticPage() {
         Ouvrir la documentation Swagger <Icon name="arrow" />
       </a>
       <p className="mt-7 max-w-2xl text-sm leading-7 text-stone-500">
-        Le mode PWA, l’authentification et les fonctionnalités métier seront ajoutés aux phases
-        suivantes. Aucun encaissement n’est encore saisi depuis cette version.
+        Le mode PWA, lâ€™authentification et les fonctionnalitÃ©s mÃ©tier seront ajoutÃ©s aux phases
+        suivantes. Aucun encaissement nâ€™est encore saisi depuis cette version.
       </p>
     </>
   );
 }
+
