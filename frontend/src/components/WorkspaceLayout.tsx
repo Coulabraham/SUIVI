@@ -14,11 +14,11 @@ function Connection() {
   return (
     <span
       role="status"
-      aria-label={online ? 'Réseau connecté' : 'Hors connexion'}
+      aria-label={online ? 'RÃ©seau connectÃ©' : 'Hors connexion'}
       className={`connectivity ${online ? '' : 'offline'}`}
     >
       <span className="connectivity-dot" />
-      <span>{online ? 'Réseau connecté' : 'Hors connexion'}</span>
+      <span>{online ? 'RÃ©seau connectÃ©' : 'Hors connexion'}</span>
     </span>
   );
 }
@@ -80,13 +80,13 @@ export function WorkspaceLayout({
   const [error, setError] = useState('');
   const admin = user?.role === 'SUPER_ADMIN';
   const initials = user ? (user.firstName[0] ?? '') + (user.lastName[0] ?? '') : 'S';
-  const role = admin ? 'Super Administrateur' : 'Responsable de département';
+  const role = admin ? 'Super Administrateur' : 'Responsable de dÃ©partement';
   const entries: Entry[] = user
     ? [
         { to: '/tableau-de-bord', text: 'Tableau de bord', icon: 'home' },
         ...(admin
           ? [
-              { to: '/departements', text: 'Départements', icon: 'building' as const },
+              { to: '/departements', text: 'DÃ©partements', icon: 'building' as const },
               { to: '/responsables', text: 'Responsables', icon: 'users' as const },
             ]
           : []),
@@ -98,20 +98,17 @@ export function WorkspaceLayout({
               {
                 to: '/notifications',
                 text:
-                  'Notifications · ' + (unread.isError ? 'Indisponibles' : (unread.data ?? '…')),
+                  'Notifications Â· ' + (unread.isError ? 'Indisponibles' : (unread.data ?? 'â€¦')),
                 icon: 'bell' as const,
               },
-              ...(admin ? [{ to: '/audit', text: 'Journal d’audit', icon: 'audit' as const }] : []),
             ]
           : []),
         { to: '/profil', text: 'Mon profil', icon: 'user' },
         { to: '/installation', text: 'Installer SUIVI', icon: 'network' },
-        { to: '/diagnostic', text: 'Diagnostic', icon: 'pulse' },
       ]
     : [
-        { to: '/presentation', text: 'Présentation', icon: 'home' },
+        { to: '/presentation', text: 'PrÃ©sentation', icon: 'home' },
         { to: '/connexion', text: 'Connexion', icon: 'lock' },
-        { to: '/diagnostic', text: 'Diagnostic', icon: 'pulse' },
         { to: '/installation', text: 'Installer SUIVI', icon: 'network' },
       ];
   const navigation = (close?: () => void) => (
@@ -139,7 +136,7 @@ export function WorkspaceLayout({
   );
   const footer = (
     <footer className={authScreen ? 'auth-footer' : 'workspace-footer'}>
-      <span>SUIVI · Gestion des cotisations et encaissements</span>
+      <span>SUIVI Â· Gestion des cotisations et encaissements</span>
       <span>Chaque contribution compte</span>
     </footer>
   );
@@ -157,7 +154,7 @@ export function WorkspaceLayout({
         <>
           <header className="auth-topbar">
             <Link className="auth-about" to="/presentation">
-              SUIVI · Votre organisation, un même objectif
+              SUIVI Â· Votre organisation, un mÃªme objectif
             </Link>
             <Connection />
           </header>
@@ -215,7 +212,7 @@ export function WorkspaceLayout({
                   <input
                     type="search"
                     aria-label="Rechercher un membre"
-                    placeholder="Rechercher un membre…"
+                    placeholder="Rechercher un membreâ€¦"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                   />
@@ -256,8 +253,8 @@ export function WorkspaceLayout({
                     <button
                       type="button"
                       className="icon-button"
-                      aria-label="Se déconnecter"
-                      title="Se déconnecter"
+                      aria-label="Se dÃ©connecter"
+                      title="Se dÃ©connecter"
                       onClick={async () => {
                         setError('');
                         try {
@@ -279,13 +276,13 @@ export function WorkspaceLayout({
             <main id="main-content" className="workspace-main">
               {error && (
                 <p role="alert" className="error-box mb-5">
-                  Déconnexion non confirmée : {error}
+                  DÃ©connexion non confirmÃ©e : {error}
                 </p>
               )}
               {!online && (
                 <p role="status" className="notice mb-5">
-                  L’application est ouverte sans réseau. L’accès hors connexion aux données de votre
-                  département n’est pas encore activé. Les nouvelles opérations nécessitent
+                  Lâ€™application est ouverte sans rÃ©seau. Lâ€™accÃ¨s hors connexion aux donnÃ©es de votre
+                  dÃ©partement nâ€™est pas encore activÃ©. Les nouvelles opÃ©rations nÃ©cessitent
                   actuellement le serveur.
                 </p>
               )}
@@ -300,11 +297,11 @@ export function WorkspaceLayout({
                 <Icon name="home" />
                 <span>Accueil</span>
               </NavLink>
-              <NavLink to="/membres" aria-label="Accéder aux membres" end>
+              <NavLink to="/membres" aria-label="AccÃ©der aux membres" end>
                 <Icon name="users" />
                 <span>Membres</span>
               </NavLink>
-              <NavLink to="/encaissements" aria-label="Accéder aux encaissements" end>
+              <NavLink to="/encaissements" aria-label="AccÃ©der aux encaissements" end>
                 <Icon name="wallet" />
                 <span>Paiements</span>
               </NavLink>
@@ -323,3 +320,4 @@ export function WorkspaceLayout({
     </div>
   );
 }
+
