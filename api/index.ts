@@ -1,14 +1,15 @@
 import type { INestApplication } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createApp } from '../backend/dist/create-app.js';
 
 let appPromise: Promise<INestApplication> | undefined;
 
-function getApp(): Promise<INestApplication> {
-  appPromise ??= createApp().then(async (app) => {
-    await app.init();
-    return app;
-  });
+async function getApp(): Promise<INestApplication> {
+  appPromise ??= import('../backend/dist/create-app.js')
+    .then(({ createApp }) => createApp())
+    .then(async (app) => {
+      await app.init();
+      return app;
+    });
   return appPromise;
 }
 
